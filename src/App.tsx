@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import ErrorBoundary from './components/ErrorBoundary';
 import LoadingSpinner from './components/LoadingSpinner';
 import Navbar from './components/Navbar';
@@ -10,6 +10,7 @@ const Hero = lazy(() => import('./components/Hero'));
 const About = lazy(() => import('./components/About'));
 const Skills = lazy(() => import('./components/Skills'));
 const Projects = lazy(() => import('./components/Projects'));
+const Certifications = lazy(() => import('./components/Certifications')); // 👈
 const Contact = lazy(() => import('./components/Contact'));
 const Footer = lazy(() => import('./components/Footer'));
 
@@ -55,6 +56,19 @@ function App() {
         <ErrorBoundary>
           <Suspense fallback={<LoadingSpinner />}>
             <Projects />
+          </Suspense>
+        </ErrorBoundary>
+
+        <ErrorBoundary>
+          <Suspense fallback={<LoadingSpinner />}>
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <Certifications /> {/* 👈 New Section */}
+            </motion.div>
           </Suspense>
         </ErrorBoundary>
 
